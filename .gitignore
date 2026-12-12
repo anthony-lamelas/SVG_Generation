@@ -7,3 +7,8 @@ artifacts/qwen3b_svg_lora_v2/
 artifacts/*/checkpoint-*/
 artifacts/qwen2b_svg_lora/
 unsloth_compiled_cache/
+# SSH keys and other credentials — never commit these
+key[0-9]*
+key[0-9]*.pub
+id_*
+*.pem
