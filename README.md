@@ -1,7 +1,9 @@
-# Remote Access Setup (frienduser)
+# Remote Access Setup (<remote-user>)
+
+> `<remote-user>` and `<gpu-host-tailscale-ip>` are placeholders. Ask Anthony for the real values privately; do not commit them.
 
 
-## Friend setup (The user is called frienduser)
+## Friend setup (The user is called <remote-user>)
 
 ### A. Install and sign in to Tailscale
 - Install from: https://tailscale.com/download
@@ -30,25 +32,25 @@ Friend sends you the single-line public key output (`.pub` key).
 
 ## Add friend's public key on host (FOR ANTHONY NOT BOLAJI)
 
-Paste the received public key into `authorized_keys` for `frienduser`:
+Paste the received public key into `authorized_keys` for `<remote-user>`:
 
 ```bash
-sudo mkdir -p /home/frienduser/.ssh
-sudo nano /home/frienduser/.ssh/authorized_keys
+sudo mkdir -p /home/<remote-user>/.ssh
+sudo nano /home/<remote-user>/.ssh/authorized_keys
 ```
 
 Then set permissions:
 ```bash
-sudo chown -R frienduser:frienduser /home/frienduser/.ssh
-sudo chmod 700 /home/frienduser/.ssh
-sudo chmod 600 /home/frienduser/.ssh/authorized_keys
+sudo chown -R <remote-user>:<remote-user> /home/<remote-user>/.ssh
+sudo chmod 700 /home/<remote-user>/.ssh
+sudo chmod 600 /home/<remote-user>/.ssh/authorized_keys
 ```
 
 ## Friend connects
 
 From friend device:
 ```bash
-ssh frienduser@100.101.13.28
+ssh <remote-user>@<gpu-host-tailscale-ip>
 ```
 
 
@@ -61,8 +63,8 @@ Use this host block:
 
 ```sshconfig
 Host anthony-gpu
-	HostName 100.101.13.28
-	User frienduser
+	HostName <gpu-host-tailscale-ip>
+	User <remote-user>
 	IdentityFile ~/.ssh/id_ed25519
 ```
 
